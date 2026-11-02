@@ -61,7 +61,7 @@ export default function Nav() {
         >
           <span className="">
             <Image
-              src="/logo.png"
+              src="/logow.png"
               alt=""
               width={185}
               height={54}
