@@ -1,7 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { appendSpeakerNominationLead } from "@/lib/google-sheets";
+// import { appendSpeakerNominationLead } from "@/lib/google-sheets";
 
 export const runtime = "nodejs";
 
@@ -134,37 +134,37 @@ export async function POST(request: NextRequest) {
     });
 
     // Save nomination to Google Sheets
-    try {
-      const sheetResult = await appendSpeakerNominationLead({
-        submittedAt,
-        nomineeName,
-        currentTitle,
-        organisation,
-        email,
-        phone,
-        linkedin,
-        nominatedBy,
-        sessionFormat,
-        agendaTheme,
-        proposedTopic,
-        biography,
-        experience,
-        profileLink,
-        consent,
-      });
+    // try {
+    //   const sheetResult = await appendSpeakerNominationLead({
+    //     submittedAt,
+    //     nomineeName,
+    //     currentTitle,
+    //     organisation,
+    //     email,
+    //     phone,
+    //     linkedin,
+    //     nominatedBy,
+    //     sessionFormat,
+    //     agendaTheme,
+    //     proposedTopic,
+    //     biography,
+    //     experience,
+    //     profileLink,
+    //     consent,
+    //   });
 
-      console.log("Speaker nomination successfully saved:", sheetResult);
-    } catch (sheetError) {
-      console.error("Speaker nomination Google Sheets error:", sheetError);
+    //   console.log("Speaker nomination successfully saved:", sheetResult);
+    // } catch (sheetError) {
+    //   console.error("Speaker nomination Google Sheets error:", sheetError);
 
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Unable to save the nomination. Please try again.",
-        },
-        { status: 503 }
-      );
-    }
+    //   return NextResponse.json(
+    //     {
+    //       success: false,
+    //       message: "Unable to save the nomination. Please try again.",
+    //     },
+    //     { status: 503 }
+    //   );
+    // }
 
     const safe = (value: string | undefined) =>
       escapeHtml(value?.trim() || "Not provided");

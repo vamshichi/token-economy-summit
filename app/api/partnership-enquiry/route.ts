@@ -1,7 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { appendSponsorshipLead } from "@/lib/google-sheets";
+// import { appendSponsorshipLead } from "@/lib/google-sheets";
 
 export const runtime = "nodejs";
 
@@ -255,22 +255,22 @@ export async function POST(request: NextRequest) {
 
     // Save enquiry to Google Sheets
     try {
-      const sheetResult = await appendSponsorshipLead({
-        submittedAt,
-        fullName,
-        organisation: companyName,
-        jobTitle: title,
-        email: businessEmail,
-        phoneNumber: phone,
-        companyWebsite,
-        sponsorInterest,
-        sponsorLevel,
-        sponsorObjectives,
-      });
+    //   const sheetResult = await appendSponsorshipLead({
+    //     submittedAt,
+    //     fullName,
+    //     organisation: companyName,
+    //     jobTitle: title,
+    //     email: businessEmail,
+    //     phoneNumber: phone,
+    //     companyWebsite,
+    //     sponsorInterest,
+    //     sponsorLevel,
+    //     sponsorObjectives,
+    //   });
 
       console.log(
-        "Token Economy sponsorship lead saved:",
-        sheetResult
+        // "Token Economy sponsorship lead saved:",
+        // sheetResult
       );
     } catch (sheetError) {
       console.error(
