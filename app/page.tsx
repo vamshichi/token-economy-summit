@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import {Future} from "@/components/Future";
 import { Editions } from "@/components/Editions";
 import { WhyNow } from "@/components/WhyNow";
-import { About } from "@/components/About";
+import About from "@/components/About";
 import { India } from "@/components/India";
 import { Stats } from "@/components/Stats";
 import { Programme } from "@/components/Programme";
@@ -16,7 +16,7 @@ import { Sponsors } from "@/components/Sponsors";
 import { Expo } from "@/components/Expo";
 import { Speakers } from "@/components/Speakers";
 import { Register } from "@/components/Register";
-import { Contact } from "@/components/Contact";
+// import { Contact } from "@/components/Contact";
 
 
 export default function Home() {
