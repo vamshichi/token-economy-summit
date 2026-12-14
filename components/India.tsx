@@ -4,6 +4,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Button, Counter } from "./ui";
 import { indiaWhy } from "@/lib/content";
+import { useRegistrationModal } from "./RegistrationModalProvider";
 
 // Keep your existing indiaWhy data and Counter import.
 
@@ -11,6 +12,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function India() {
   const reducedMotion = useReducedMotion() ?? false;
+  const { openRegistration } = useRegistrationModal();
 
   const reveal = (delay = 0) => ({
     initial: {
@@ -468,17 +470,24 @@ export function India() {
               gap: 12,
             }}
           >
-            <Button href="#register">
+            <Button
+            type="button"
+             onClick={() => openRegistration("delegate")}
+
+            >
               Register for India
             </Button>
 
-            <Button href="#sponsors" variant="ghost">
+            <Button 
+            type="button"
+              onClick={() => openRegistration("sponsor")}
+             variant="ghost">
               Explore Sponsorship
             </Button>
 
-            <Button href="#expo" variant="ghost">
+            {/* <Button href="#expo" variant="ghost">
               Exhibit at the Summit
-            </Button>
+            </Button> */}
           </div>
         </motion.div>
       </div>

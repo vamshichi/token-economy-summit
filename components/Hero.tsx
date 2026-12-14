@@ -1,55 +1,134 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useRegistrationModal } from "./RegistrationModalProvider";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-const EVENT_START = new Date("2027-02-24T09:00:00+05:30").getTime();
+const EVENT_START = new Date(
+  "2027-02-24T09:00:00+05:30"
+).getTime();
 
-const fade = (delay: number, reduced: boolean) => ({
-  initial: { opacity: 0, y: reduced ? 0 : 18 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: reduced ? 0 : 0.8, delay: reduced ? 0 : delay, ease },
-});
+const GOLD = "#D9B574";
+const IVORY = "#F7F4ED";
+const MUTED = "#C1C8D2";
+const BG = "#050D18";
+
+function useScreenWidth() {
+  const [width, setWidth] = useState(1440);
+
+  useEffect(() => {
+    const updateWidth = () => setWidth(window.innerWidth);
+
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
+
+  return width;
+}
 
 function ArrowIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5 12h14M13 5l7 7-7 7" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      style={{ width: 18, height: 18, flexShrink: 0 }}
+      aria-hidden="true"
+    >
+      <path
+        d="M5 12h14M13 5l7 7-7 7"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
 function CalendarIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M16 3v4M8 3v4M3 10h18" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      style={{ width: 20, height: 20, flexShrink: 0 }}
+      aria-hidden="true"
+    >
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="16"
+        rx="2"
+        stroke={GOLD}
+        strokeWidth="1.6"
+      />
+      <path
+        d="M16 3v4M8 3v4M3 10h18"
+        stroke={GOLD}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 function LocationIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-      <circle cx="12" cy="10" r="2.5" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      style={{ width: 20, height: 20, flexShrink: 0 }}
+      aria-hidden="true"
+    >
+      <path
+        d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
+        stroke={GOLD}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="12"
+        cy="10"
+        r="2.5"
+        stroke={GOLD}
+        strokeWidth="1.6"
+      />
     </svg>
   );
 }
 
-/* Wireframe globe, drawn in SVG so no background image is required */
 function Globe() {
   return (
-    <svg className="th-globe" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+    <svg
+      viewBox="0 0 800 800"
+      fill="none"
+      aria-hidden="true"
+      style={{
+        position: "absolute",
+        zIndex: 0,
+        right: -120,
+        top: "50%",
+        transform: "translateY(-50%)",
+        width: "min(65vw, 860px)",
+        height: "auto",
+        maxWidth: "none",
+        opacity: 0.85,
+        pointerEvents: "none",
+      }}
+    >
       <defs>
         <radialGradient id="th-glow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#1E64A0" stopOpacity="0.35" />
           <stop offset="100%" stopColor="#1E64A0" stopOpacity="0" />
         </radialGradient>
       </defs>
+
       <circle cx="400" cy="400" r="330" fill="url(#th-glow)" />
-      <g stroke="#D9B574" strokeWidth="1">
+
+      <g stroke={GOLD} strokeWidth="1">
         <circle cx="400" cy="400" r="330" strokeOpacity="0.55" />
         <ellipse cx="400" cy="400" rx="247" ry="330" strokeOpacity="0.22" />
         <ellipse cx="400" cy="400" rx="165" ry="330" strokeOpacity="0.22" />
@@ -59,24 +138,45 @@ function Globe() {
         <ellipse cx="400" cy="400" rx="330" ry="165" strokeOpacity="0.16" />
         <line x1="70" y1="400" x2="730" y2="400" strokeOpacity="0.22" />
       </g>
-      <g className="th-orbit">
+
+      <g
+        style={{
+          transformOrigin: "400px 400px",
+          animation: "thSpin 90s linear infinite",
+        }}
+      >
         <ellipse
-          cx="400" cy="400" rx="385" ry="120"
+          cx="400"
+          cy="400"
+          rx="385"
+          ry="120"
           transform="rotate(-24 400 400)"
-          stroke="#D9B574" strokeOpacity="0.5" strokeWidth="1.2"
+          stroke={GOLD}
+          strokeOpacity="0.5"
+          strokeWidth="1.2"
         />
-        <circle className="th-pulse" cx="760" cy="262" r="5" fill="#D9B574" />
-        <circle cx="52" cy="535" r="3.5" fill="#F7F4ED" />
-        <circle cx="560" cy="318" r="2.5" fill="#D9B574" fillOpacity="0.8" />
+
+        <circle
+          cx="760"
+          cy="262"
+          r="5"
+          fill={GOLD}
+          style={{ animation: "thPulse 2.4s ease-in-out infinite" }}
+        />
+
+        <circle cx="52" cy="535" r="3.5" fill={IVORY} />
+        <circle cx="560" cy="318" r="2.5" fill={GOLD} fillOpacity="0.8" />
       </g>
-      <g fill="#D9B574">
+
+      <g fill={GOLD}>
         <circle cx="296" cy="238" r="3.5" />
         <circle cx="508" cy="206" r="3" />
         <circle cx="560" cy="520" r="4" />
         <circle cx="250" cy="498" r="3" />
         <circle cx="452" cy="336" r="3" />
       </g>
-      <g stroke="#D9B574" strokeOpacity="0.45" strokeWidth="1">
+
+      <g stroke={GOLD} strokeOpacity="0.45" strokeWidth="1">
         <path d="M296 238 L452 336 L508 206" />
         <path d="M452 336 L560 520 L250 498 L296 238" />
       </g>
@@ -85,34 +185,88 @@ function Globe() {
 }
 
 function HeroCountdown() {
-  // null on the server and first paint, so there is no hydration mismatch
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
     setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+
+    const id = window.setInterval(() => {
+      setNow(Date.now());
+    }, 1000);
+
+    return () => window.clearInterval(id);
   }, []);
 
-  let s = now === null ? 0 : Math.max(0, Math.floor((EVENT_START - now) / 1000));
-  const d = Math.floor(s / 86400); s -= d * 86400;
-  const h = Math.floor(s / 3600); s -= h * 3600;
-  const m = Math.floor(s / 60); s -= m * 60;
+  let seconds =
+    now === null
+      ? 0
+      : Math.max(0, Math.floor((EVENT_START - now) / 1000));
+
+  const days = Math.floor(seconds / 86400);
+  seconds -= days * 86400;
+
+  const hours = Math.floor(seconds / 3600);
+  seconds -= hours * 3600;
+
+  const minutes = Math.floor(seconds / 60);
+  seconds -= minutes * 60;
+
   const pad = (n: number) => String(n).padStart(2, "0");
 
   const units = [
-    { value: pad(d), label: "Days" },
-    { value: pad(h), label: "Hours" },
-    { value: pad(m), label: "Mins" },
-    { value: pad(s), label: "Secs" },
+    { value: pad(days), label: "Days" },
+    { value: pad(hours), label: "Hours" },
+    { value: pad(minutes), label: "Mins" },
+    { value: pad(seconds), label: "Secs" },
   ];
 
   return (
-    <div className="th-count" role="timer" aria-label="Countdown to the summit">
-      {units.map((u) => (
-        <div key={u.label} className="th-count-cell">
-          <span className="th-count-num">{u.value}</span>
-          <span className="th-count-label">{u.label}</span>
+    <div
+      role="timer"
+      aria-label="Countdown to the summit"
+      style={{
+        marginTop: 22,
+        display: "grid",
+        gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+        gap: 8,
+      }}
+    >
+      {units.map((unit) => (
+        <div
+          key={unit.label}
+          style={{
+            minWidth: 0,
+            padding: "14px 3px 12px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 7,
+            border: "1px solid rgba(217,181,116,.2)",
+            background: "rgba(0,0,0,.2)",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: '"Instrument Serif", Georgia, serif',
+              fontSize: "clamp(25px, 3.2vw, 44px)",
+              lineHeight: 1,
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            {unit.value}
+          </span>
+
+          <span
+            style={{
+              fontSize: 9,
+              fontWeight: 700,
+              letterSpacing: ".1em",
+              textTransform: "uppercase",
+              color: "#AEB6C2",
+            }}
+          >
+            {unit.label}
+          </span>
         </div>
       ))}
     </div>
@@ -121,318 +275,521 @@ function HeroCountdown() {
 
 export default function Hero() {
   const reduced = useReducedMotion() ?? false;
+  const { openRegistration } = useRegistrationModal();
+
+  const width = useScreenWidth();
+
+  const isMobile = width <= 480;
+  const isTablet = width <= 760;
+  const isSmallLaptop = width <= 1060;
+  const isSmallPhone = width <= 360;
+
+  const [delegateHover, setDelegateHover] = useState(false);
+  const [sponsorHover, setSponsorHover] = useState(false);
+
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: reduced ? 0 : 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: reduced ? 0 : 0.8,
+      delay: reduced ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  });
+
+  const headingSize = isSmallPhone
+    ? 48
+    : isMobile
+      ? "clamp(52px, 14vw, 68px)"
+      : isTablet
+        ? "clamp(64px, 11vw, 92px)"
+        : isSmallLaptop
+          ? "clamp(58px, 7.5vw, 88px)"
+          : "clamp(56px, 8.5vw, 124px)";
 
   return (
-    <section id="top" className="th">
-      <div className="th-bg" aria-hidden="true" />
-      <div className="th-grid-lines" aria-hidden="true" />
-      <Globe />
-      <div className="th-shade" aria-hidden="true" />
+    <section
+      id="top"
+      style={{
+        position: "relative",
+        isolation: "isolate",
+        overflow: "hidden",
+        width: "100%",
+        minHeight: isTablet
+          ? "auto"
+          : "calc(100svh - var(--header-height, 100px))",
+        display: "flex",
+        flexDirection: "column",
+        background: BG,
+        color: IVORY,
+        fontFamily: '"Manrope", system-ui, sans-serif',
+        boxSizing: "border-box",
+      }}
+    >
+      <style>{`
+        @keyframes thSpin {
+          to { transform: rotate(360deg); }
+        }
 
-      <div className="th-main ">
-        <div className="th-copy">
-          
-          <motion.h1 {...fade(0.15, reduced)} className="pt-10">
+        @keyframes thPulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: .35; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+          }
+        }
+      `}</style>
+
+      {/* Background */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: -4,
+          background: `
+            radial-gradient(ellipse 60% 70% at 78% 46%, rgba(30,100,160,.30), transparent 70%),
+            radial-gradient(ellipse 40% 50% at 92% 8%, rgba(217,181,116,.16), transparent 70%),
+            linear-gradient(180deg, #07121F 0%, #050D18 100%)
+          `,
+        }}
+      />
+
+      {/* Grid */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: -3,
+          opacity: 0.5,
+          backgroundImage: `
+            linear-gradient(rgba(217,181,116,.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(217,181,116,.07) 1px, transparent 1px)
+          `,
+          backgroundSize: isMobile ? "48px 48px" : "72px 72px",
+          maskImage:
+            "radial-gradient(ellipse 70% 80% at 75% 45%, #000, transparent 75%)",
+        }}
+      />
+
+      <Globe />
+
+      {/* Shade */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: -1,
+          pointerEvents: "none",
+          background: isTablet
+            ? "linear-gradient(90deg, rgba(5,13,24,.95), rgba(5,13,24,.65))"
+            : "linear-gradient(90deg, rgba(5,13,24,.96) 0%, rgba(5,13,24,.82) 42%, rgba(5,13,24,.08) 100%)",
+        }}
+      />
+
+      {/* Main */}
+      <div
+        style={{
+          flex: 1,
+          width: "100%",
+          maxWidth: 1360,
+          margin: "0 auto",
+          padding: isSmallPhone
+            ? "105px 16px 30px"
+            : isMobile
+              ? "110px 20px 34px"
+              : isTablet
+                ? "110px 28px 42px"
+                : isSmallLaptop
+                  ? "110px 28px 42px"
+                  : "calc(var(--header-height, 90px) + 24px) clamp(20px, 4.5vw, 64px) 42px",
+          display: "grid",
+          gridTemplateColumns:
+            isSmallLaptop
+              ? "minmax(0, 1fr)"
+              : "minmax(0, 1.4fr) minmax(280px, .8fr)",
+          alignItems: "center",
+          gap: isMobile ? 34 : isSmallLaptop ? 42 : "clamp(36px, 5vw, 76px)",
+        }}
+      >
+        {/* Copy */}
+        <div
+          style={{
+            minWidth: 0,
+            width: "100%",
+            maxWidth: 760,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+          }}
+        >
+          <motion.h1
+            {...fade(0.15)}
+            style={{
+              margin: isMobile ? "12px 0 0" : "28px 0 0",
+              paddingTop: 0,
+              fontFamily: '"Instrument Serif", Georgia, serif',
+              fontWeight: 400,
+              fontSize: headingSize,
+              lineHeight: isMobile ? 0.98 : 0.94,
+              letterSpacing: "-.035em",
+              color: IVORY,
+              overflowWrap: "break-word",
+            }}
+          >
             Value,
             <br />
-            <em>Reimagined.</em>
+            <em style={{ fontStyle: "italic", color: GOLD }}>
+              Reimagined.
+            </em>
           </motion.h1>
 
-          <motion.p className="th-lead" {...fade(0.25, reduced)}>
-            The next evolution of financial infrastructure is here. Discover how
-            digital payments, tokenized assets and programmable finance are
+          <motion.p
+            {...fade(0.25)}
+            style={{
+              margin: isMobile ? "22px 0 0" : "30px 0 0",
+              maxWidth: 580,
+              fontSize: isMobile ? 14 : "clamp(14px, 1.2vw, 17px)",
+              lineHeight: 1.8,
+              color: MUTED,
+              textWrap: "pretty",
+            }}
+          >
+            The next evolution of financial infrastructure is here. Discover
+            how digital payments, tokenized assets and programmable finance are
             redefining the movement of value. Join the institutions, innovators
             and decision-makers building what comes next.
           </motion.p>
 
-          <motion.div className="th-meta" {...fade(0.35, reduced)}>
-            <div className="th-meta-item">
+          {/* Event details */}
+          <motion.div
+            {...fade(0.35)}
+            style={{
+              marginTop: isMobile ? 24 : 30,
+              display: "flex",
+              flexDirection: isMobile ? "column" : "row",
+              flexWrap: "wrap",
+              alignItems: isMobile ? "flex-start" : "center",
+              gap: isMobile ? 14 : "14px 24px",
+              fontSize: isMobile ? 13 : "clamp(13px, 1vw, 15px)",
+              fontWeight: 600,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
               <CalendarIcon />
               <span>24–25 February 2027</span>
             </div>
-            <span className="th-meta-divider" aria-hidden="true" />
-            <div className="th-meta-item">
+
+            {!isMobile && (
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 1,
+                  height: 20,
+                  background: "rgba(217,181,116,.4)",
+                }}
+              />
+            )}
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
               <LocationIcon />
               <span>Mumbai, India</span>
             </div>
           </motion.div>
 
-          <motion.div className="th-actions" {...fade(0.45, reduced)}>
-            <a href="#register" className="th-btn">
+          {/* Buttons */}
+          <motion.div
+            {...fade(0.45)}
+            style={{
+              width: isMobile ? "100%" : "auto",
+              marginTop: isMobile ? 28 : 36,
+              display: "flex",
+              flexDirection: isMobile ? "column" : "row",
+              flexWrap: "wrap",
+              alignItems: isMobile ? "stretch" : "center",
+              gap: isMobile ? 12 : "16px 28px",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => openRegistration("delegate")}
+              onMouseEnter={() => setDelegateHover(true)}
+              onMouseLeave={() => setDelegateHover(false)}
+              style={{
+                minHeight: 54,
+                width: isMobile ? "100%" : "auto",
+                padding: isMobile ? "0 16px" : "0 24px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 16,
+                background: delegateHover ? IVORY : GOLD,
+                color: "#101722",
+                border: "none",
+                fontFamily: "inherit",
+                fontSize: 12,
+                fontWeight: 800,
+                letterSpacing: ".1em",
+                textTransform: "uppercase",
+                cursor: "pointer",
+                transition: "background .18s ease, transform .18s ease",
+                transform: delegateHover ? "translateY(-2px)" : "none",
+              }}
+            >
               Register as a Delegate
               <ArrowIcon />
-            </a>
-            <a href="#sponsors" className="th-link">
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openRegistration("sponsor")}
+              onMouseEnter={() => setSponsorHover(true)}
+              onMouseLeave={() => setSponsorHover(false)}
+              style={{
+                minHeight: 44,
+                width: isMobile ? "100%" : "auto",
+                padding: isMobile ? "8px" : 0,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: isMobile ? "center" : "flex-start",
+                gap: sponsorHover ? 16 : 10,
+                background: "transparent",
+                color: sponsorHover ? GOLD : IVORY,
+                border: "none",
+                fontFamily: "inherit",
+                fontSize: 12,
+                fontWeight: 700,
+                letterSpacing: ".1em",
+                textTransform: "uppercase",
+                cursor: "pointer",
+                transition: "color .18s ease, gap .18s ease",
+              }}
+            >
               Explore Sponsorship
               <ArrowIcon />
-            </a>
+            </button>
           </motion.div>
         </div>
 
-        <motion.aside className="th-panel" {...fade(0.3, reduced)}>
-          <div className="th-panel-top">
+        {/* Countdown panel */}
+        <motion.aside
+          {...fade(0.3)}
+          style={{
+            width: "100%",
+            minWidth: 0,
+            maxWidth: isSmallLaptop ? 560 : 420,
+            justifySelf: isSmallLaptop ? "start" : "end",
+            padding: isSmallPhone
+              ? "18px 12px"
+              : isMobile
+                ? "22px 16px"
+                : isSmallLaptop
+                  ? 22
+                  : "clamp(20px, 2.5vw, 32px)",
+            border: "1px solid rgba(217,181,116,.3)",
+            background:
+              "linear-gradient(150deg, rgba(16,31,47,.88), rgba(5,13,24,.82))",
+            backdropFilter: "blur(18px)",
+            WebkitBackdropFilter: "blur(18px)",
+            boxShadow:
+              "0 30px 90px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              color: GOLD,
+              fontSize: isMobile ? 10 : 11,
+              fontWeight: 700,
+              letterSpacing: ".14em",
+              textTransform: "uppercase",
+            }}
+          >
             <span>Countdown to the summit</span>
-            <span className="th-dot th-pulse" aria-hidden="true" />
+
+            <span
+              aria-hidden="true"
+              style={{
+                width: 7,
+                height: 7,
+                flexShrink: 0,
+                borderRadius: "50%",
+                background: GOLD,
+                boxShadow: "0 0 12px rgba(217,181,116,.7)",
+                animation: "thPulse 2.4s ease-in-out infinite",
+              }}
+            />
           </div>
 
           <HeroCountdown />
 
-          <div className="th-panel-rule" aria-hidden="true" />
+          <div
+            aria-hidden="true"
+            style={{
+              marginTop: 26,
+              height: 1,
+              background: `linear-gradient(90deg, ${GOLD}, rgba(217,181,116,.05))`,
+            }}
+          />
 
-          <ul className="th-topics">
-            <li><span>01</span>Digital payments</li>
-            <li><span>02</span>Tokenized assets</li>
-            <li><span>03</span>Programmable finance</li>
+          <ul
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+            }}
+          >
+            {[
+              "Digital payments",
+              "Tokenized assets",
+              "Programmable finance",
+            ].map((topic, index) => (
+              <li
+                key={topic}
+                style={{
+                  padding: "15px 0",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 16,
+                  borderBottom: "1px solid rgba(255,255,255,.09)",
+                  fontSize: isMobile ? 13 : 14,
+                  fontWeight: 500,
+                }}
+              >
+                <span
+                  style={{
+                    color: GOLD,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: ".08em",
+                  }}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                {topic}
+              </li>
+            ))}
           </ul>
 
-          <a href="#programme" className="th-panel-link">
+          <a
+            href="#programme"
+            style={{
+              marginTop: 20,
+              minHeight: 44,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              color: IVORY,
+              textDecoration: "none",
+              fontSize: 12,
+              fontWeight: 700,
+              letterSpacing: ".1em",
+              textTransform: "uppercase",
+            }}
+          >
             Discover the summit
             <ArrowIcon />
           </a>
         </motion.aside>
       </div>
 
-      <div className="th-bar">
-        <div className="th-bar-inner">
-          <div className="th-cats">
-            <span>Payments</span><i aria-hidden="true" />
-            <span>Tokenization</span><i aria-hidden="true" />
-            <span>Digital assets</span><i aria-hidden="true" />
-            <span>Future of finance</span>
+      {/* Bottom bar */}
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 1360,
+          margin: "0 auto",
+          padding: isMobile
+            ? "0 20px 22px"
+            : "0 clamp(20px, 4.5vw, 64px) 28px",
+        }}
+      >
+        <div
+          style={{
+            paddingTop: 20,
+            display: "flex",
+            flexWrap: "wrap",
+            flexDirection: isMobile ? "column" : "row",
+            alignItems: isMobile ? "flex-start" : "center",
+            justifyContent: "space-between",
+            gap: 14,
+            borderTop: "1px solid rgba(217,181,116,.25)",
+            fontSize: isMobile ? 9 : 11,
+            fontWeight: 700,
+            letterSpacing: ".13em",
+            textTransform: "uppercase",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: isMobile ? "10px 12px" : "10px 18px",
+              color: "#E6E3DC",
+            }}
+          >
+            {["Payments", "Tokenization", "Digital assets", "Future of finance"].map(
+              (category, index) => (
+                <span
+                  key={category}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: isMobile ? 10 : 18,
+                  }}
+                >
+                  {category}
+                  {index !== 3 && (
+                    <i
+                      aria-hidden="true"
+                      style={{
+                        width: 4,
+                        height: 4,
+                        borderRadius: "50%",
+                        background: GOLD,
+                      }}
+                    />
+                  )}
+                </span>
+              )
+            )}
           </div>
-          <div className="th-tagline">Where the future of value takes shape</div>
+
+          <div
+            style={{
+              color: "#AEB6C2",
+              fontSize: isMobile ? 9 : 11,
+              lineHeight: 1.6,
+            }}
+          >
+            Where the future of value takes shape
+          </div>
         </div>
       </div>
-
-      <style>{`
-        @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap");
-
-       .th {
-  --gold: #D9B574;
-  --ivory: #F7F4ED;
-  --muted: #C1C8D2;
-  --bg: #050D18;
-
-  position: relative;
-  z-index: 0;
-  isolation: isolate;
-  overflow: hidden;
-  width: 100%;
-
-  /* Reserve space for the fixed navbar */
-  min-height: calc(100svh - var(--header-height, 100px));
-
-  display: flex;
-  flex-direction: column;
-
-  background: var(--bg);
-  color: var(--ivory);
-  font-family: "Manrope", system-ui, sans-serif;
-  box-sizing: border-box;
-}
-        .th *, .th *::before, .th *::after { box-sizing: border-box; }
-
-        /* Atmosphere */
-        .th-bg {
-          position: absolute; inset: 0; z-index: -4;
-          background:
-            radial-gradient(ellipse 60% 70% at 78% 46%, rgba(30,100,160,.30), transparent 70%),
-            radial-gradient(ellipse 40% 50% at 92% 8%, rgba(217,181,116,.16), transparent 70%),
-            linear-gradient(180deg, #07121F 0%, #050D18 100%);
-        }
-        .th-grid-lines {
-          position: absolute; inset: 0; z-index: -3; opacity: .5;
-          background-image:
-            linear-gradient(rgba(217,181,116,.07) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(217,181,116,.07) 1px, transparent 1px);
-          background-size: 72px 72px;
-          -webkit-mask-image: radial-gradient(ellipse 70% 80% at 75% 45%, #000, transparent 75%);
-                  mask-image: radial-gradient(ellipse 70% 80% at 75% 45%, #000, transparent 75%);
-        }
-        .th-globe {
-          position: absolute; z-index: -2;
-          right: -140px; top: 50%;
-          width: 860px; height: 860px; margin-top: -450px;
-          max-width: none; opacity: .9;
-        }
-        .th-orbit { transform-origin: 400px 400px; animation: thSpin 90s linear infinite; }
-        .th-pulse { animation: thPulse 2.4s ease-in-out infinite; }
-        .th-shade {
-          position: absolute; inset: 0; z-index: -1;
-          background: linear-gradient(90deg, rgba(5,13,24,.94) 0%, rgba(5,13,24,.78) 38%, rgba(5,13,24,0) 70%);
-        }
-        @keyframes thSpin { to { transform: rotate(360deg); } }
-        @keyframes thPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-
-        /* Layout */
-        .th-main {
-  flex: 1;
-  width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
-
-  padding: clamp(34px, 4vh, 54px) 58px 42px;
-
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 36px 56px;
-}.th-main {
-          flex: 1;
-          width: 100%; max-width: 1360px; margin: 0 auto;
-          padding: 72px 48px 56px;
-          display: flex; flex-wrap: wrap; align-items: center;
-          gap: 56px 72px;
-        }
-        .th-copy {
-          flex: 1.5 1 520px; min-width: 0; max-width: 760px;
-          display: flex; flex-direction: column; align-items: flex-start;
-        }
-
-        .th-eyebrow {
-          display: flex; align-items: center; gap: 14px;
-          color: var(--gold); font-size: 13px; font-weight: 700;
-          letter-spacing: .22em; text-transform: uppercase;
-        }
-        .th-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
-
-        .th h1 {
-          margin: 28px 0 0;
-          font-family: "Instrument Serif", Georgia, serif;
-          font-weight: 400;
-          font-size: clamp(68px, 9.2vw, 132px);
-          line-height: .92; letter-spacing: -.035em;
-          color: var(--ivory);
-        }
-        .th h1 em { font-style: italic; color: var(--gold); }
-
-        .th-lead {
-          margin: 32px 0 0; max-width: 560px;
-          font-size: 18px; line-height: 1.7; color: var(--muted);
-          text-wrap: pretty;
-        }
-
-        .th-meta {
-          margin-top: 32px;
-          display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px;
-          font-size: 15px; font-weight: 600;
-        }
-        .th-meta-item { display: flex; align-items: center; gap: 10px; }
-        .th-meta-item svg {
-          width: 20px; height: 20px; stroke: var(--gold); stroke-width: 1.6;
-          stroke-linecap: round; stroke-linejoin: round;
-        }
-        .th-meta-divider { width: 1px; height: 20px; background: rgba(217,181,116,.4); }
-
-        .th-actions {
-          margin-top: 40px;
-          display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px;
-        }
-        .th-btn {
-          display: inline-flex; align-items: center; gap: 18px;
-          min-height: 56px; padding: 0 26px;
-          background: var(--gold); color: #101722; text-decoration: none;
-          font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-          transition: background .18s ease, transform .18s ease;
-        }
-        .th-btn:hover { background: var(--ivory); transform: translateY(-2px); }
-        .th-link {
-          display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
-          color: var(--ivory); text-decoration: none;
-          font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-          transition: color .18s ease, gap .18s ease;
-        }
-        .th-link:hover { color: var(--gold); gap: 16px; }
-        .th-btn svg, .th-link svg, .th-panel-link svg {
-          width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8;
-          stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
-        }
-        .th a:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
-
-        /* Panel */
-        .th-panel {
-          flex: 1 1 340px; min-width: 0; max-width: 420px; margin-left: auto;
-          padding: 32px;
-          border: 1px solid rgba(217,181,116,.3);
-          background: linear-gradient(150deg, rgba(16,31,47,.82), rgba(5,13,24,.72));
-          -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-          box-shadow: 0 30px 90px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
-        }
-        .th-panel-top {
-          display: flex; align-items: center; justify-content: space-between; gap: 12px;
-          color: var(--gold); font-size: 12px; font-weight: 700;
-          letter-spacing: .2em; text-transform: uppercase;
-        }
-        .th-dot {
-          width: 7px; height: 7px; border-radius: 50%;
-          background: var(--gold); box-shadow: 0 0 12px rgba(217,181,116,.7);
-        }
-        .th-count { margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-        .th-count-cell {
-          display: flex; flex-direction: column; align-items: center; gap: 6px;
-          padding: 14px 0 12px;
-          border: 1px solid rgba(217,181,116,.2); background: rgba(0,0,0,.2);
-        }
-        .th-count-num {
-          font-family: "Instrument Serif", Georgia, serif;
-          font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums;
-        }
-        .th-count-label {
-          font-size: 11px; font-weight: 700; letter-spacing: .14em;
-          text-transform: uppercase; color: #AEB6C2;
-        }
-        .th-panel-rule {
-          margin-top: 28px; height: 1px;
-          background: linear-gradient(90deg, var(--gold), rgba(217,181,116,.05));
-        }
-        .th-topics { list-style: none; margin: 0; padding: 0; }
-        .th-topics li {
-          display: flex; align-items: center; gap: 16px; padding: 16px 0;
-          border-bottom: 1px solid rgba(255,255,255,.09);
-          font-size: 15px; font-weight: 500;
-        }
-        .th-topics li span { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-        .th-panel-link {
-          margin-top: 22px; min-height: 44px;
-          display: flex; align-items: center; justify-content: space-between; gap: 12px;
-          color: var(--ivory); text-decoration: none;
-          font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-        }
-        .th-panel-link:hover { color: var(--gold); }
-
-        /* Bottom bar */
-        .th-bar { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 48px 36px; }
-        .th-bar-inner {
-          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-          gap: 14px 32px; padding-top: 22px;
-          border-top: 1px solid rgba(217,181,116,.25);
-          font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-        }
-        .th-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; color: #E6E3DC; }
-        .th-cats i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
-        .th-tagline { color: #AEB6C2; }
-
-        /* Responsive */
-        @media (max-width: 1050px) {
-          .th-main, .th-bar { padding-left: 28px; padding-right: 28px; }
-          .th-globe { right: -300px; opacity: .6; }
-          .th-panel { margin-left: 0; max-width: 520px; }
-        }
-        @media (max-width: 700px) {
-          .th-main { padding-top: 48px; padding-bottom: 40px; gap: 40px; }
-          .th-main, .th-bar { padding-left: 20px; padding-right: 20px; }
-          .th-lead { font-size: 16px; }
-          .th-meta-divider { display: none; }
-          .th-panel { padding: 24px 20px; max-width: none; }
-          .th-count-num { font-size: 36px; }
-          .th-shade { background: linear-gradient(90deg, rgba(5,13,24,.92), rgba(5,13,24,.7)); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .th-orbit, .th-pulse { animation: none; }
-          .th-btn, .th-link { transition: none; }
-        }
-      `}</style>
     </section>
   );
 }

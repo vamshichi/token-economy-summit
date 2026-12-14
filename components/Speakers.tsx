@@ -4,6 +4,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "./ui";
 import { speakerExplore, speakerTypes } from "@/lib/content";
+import { useRegistrationModal } from "./RegistrationModalProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -24,6 +25,8 @@ export function Speakers() {
     function chooseInterest(arg0: string): void {
         throw new Error("Function not implemented.");
     }
+
+    const { openRegistration } = useRegistrationModal();
 
   return (
     <section
@@ -466,8 +469,8 @@ export function Speakers() {
             }}
           >
             <Button
-              href="#contact"
-              onClick={() => chooseInterest("Speaking Opportunity")}
+            type="button"
+            onClick={() => openRegistration("speaker")}
             >
               Express Speaker Interest
             </Button>

@@ -177,8 +177,8 @@ export const speakerExplore = [
 export const registerOptions = [
   { title: "Paid Delegate", body: "Access the conference, industry insights and networking opportunities according to your registration package.", cta: "Register as a Delegate", interest: "Delegate Registration" },
   { title: "Expo Visitor", body: "Discover participating solutions, meet exhibitors and explore financial technology innovations.", cta: "Register as an Expo Visitor", interest: "Expo Visitor Registration" },
-  { title: "Sponsor or Exhibitor", body: "Showcase your capabilities, engage with relevant buyers and explore business-development opportunities.", cta: "Request Sponsorship Details", interest: "Sponsorship" },
-  { title: "Speaker or Knowledge Partner", body: "Share your expertise and contribute to the industry conversation.", cta: "Express Your Interest", interest: "Speaking Opportunity" },
+  { title: "Sponsor or Exhibitor", body: "Showcase your capabilities, engage with relevant buyers and explore business-development opportunities.", cta: "Become a Sponsor", interest: "Sponsorship" },
+  { title: "Speaker or Knowledge Partner", body: "Share your expertise and contribute to the industry conversation.", cta: "Become a Speaker", interest: "Speaking Opportunity" },
 ];
 
 export const enquiries = [

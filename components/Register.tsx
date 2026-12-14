@@ -3,6 +3,7 @@
 
 import { registerOptions } from "@/lib/content";
 import { motion, useReducedMotion } from "framer-motion";
+import { useRegistrationModal } from "./RegistrationModalProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -19,11 +20,34 @@ export function Register() {
       ease,
     },
   });
+   const { openRegistration } = useRegistrationModal();
 
-    function chooseInterest(interest: any): void {
-        throw new Error("Function not implemented.");
-    }
 
+    const chooseInterest = (interest: string) => {
+  switch (interest) {
+    case "Delegate Registration":
+      openRegistration("delegate");
+      break;
+
+    case "Sponsorship":
+      openRegistration("sponsor");
+      break;
+
+    case "Speaking Opportunity":
+      openRegistration("speaker");
+      break;
+
+    case "Expo Visitor Registration":
+      // Add a dedicated Expo Visitor form when available.
+      openRegistration("delegate");
+      break;
+
+    default:
+      break;
+  }
+};
+
+ 
   return (
     <section
       id="register"

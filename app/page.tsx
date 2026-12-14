@@ -18,9 +18,11 @@ import { Speakers } from "@/components/Speakers";
 import { Register } from "@/components/Register";
 import { Contact } from "@/components/Contact";
 
+
 export default function Home() {
   return (
     <>
+    
       <Nav />
       <main>
         <Hero />
@@ -36,9 +38,10 @@ export default function Home() {
         <Expo />
         <Speakers />
         <Register />
-        <Contact />
+        {/* <Contact /> */}
       </main>
       <Footer />
+ 
     </>
   );
 }
