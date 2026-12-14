@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function About() {
+export default function AboutPage() {
   const reducedMotion = useReducedMotion() ?? false;
 
   const reveal = (delay = 0) => ({
