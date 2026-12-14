@@ -7,7 +7,7 @@ export const navLinks = [
   { label: "Sponsors", href: "#sponsors" },
   { label: "Expo", href: "#expo" },
   { label: "Editions", href: "#editions" },
-  { label: "Contact", href: "#contact" },
+  // { label: "Contact", href: "#contact" },
 ];
 
 export const editions = [
