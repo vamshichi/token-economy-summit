@@ -51,10 +51,9 @@ const initialForm = {
 };
 
 export default function SpeakerNomination() {
-  const { closeRegistration } = useRegistrationModal();
+  const { completeRegistration } = useRegistrationModal();
 
   const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -92,7 +91,8 @@ export default function SpeakerNomination() {
         throw new Error(result.message || "Failed to submit nomination.");
       }
 
-      setSubmitted(true);
+      // Shows the shared thank-you screen and sets the URL to #thankyou
+      completeRegistration();
     } catch (error) {
       setErrorMessage(
         error instanceof Error
@@ -104,52 +104,12 @@ export default function SpeakerNomination() {
     }
   };
 
-  /* ---------- SUCCESS ---------- */
-  if (submitted) {
-    return (
-      <div className="sn">
-        <style>{css}</style>
-        <div className="sn-success">
-          <div className="sn-success-icon">
-            <Check size={32} strokeWidth={2} />
-          </div>
-
-          <p className="sn-eyebrow">Nomination received</p>
-
-          <h3 className="sn-success-title">
-            Thank you for your <em>nomination.</em>
-          </h3>
-
-          <p className="sn-success-text">
-            Our content team has received your nomination for The Token Economy
-            Summit &amp; Expo 2027. The team will review the submission and
-            contact the nominee or nominator if there is a suitable speaking
-            opportunity.
-          </p>
-
-          <p className="sn-success-note">
-            Submission does not guarantee a speaking opportunity.
-          </p>
-
-          <button
-            type="button"
-            className="sn-btn sn-btn-ghost"
-            onClick={closeRegistration}
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   /* ---------- FORM ---------- */
   return (
     <div className="sn">
       <style>{css}</style>
 
       <form onSubmit={handleSubmit}>
-       
         {/* 01 Nominee */}
         <div className="sn-section-head">
           <span className="sn-step">01</span>
@@ -449,51 +409,6 @@ const css = `
 }
 .sn *, .sn *::before, .sn *::after { box-sizing: border-box; }
 
-/* Intro */
-.sn-intro { margin-bottom: 32px; }
-.sn-eyebrow {
-  margin: 0;
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.sn-headline {
-  margin: 14px 0 0;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(34px, 7vw, 46px);
-  line-height: 1.02;
-  letter-spacing: -.025em;
-}
-.sn-headline em { font-style: italic; color: var(--gold); }
-.sn-lead { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-.sn-meta {
-  margin-top: 20px;
-  padding-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  border-top: 1px solid var(--line);
-}
-.sn-meta > div { display: flex; flex-direction: column; gap: 4px; }
-.sn-meta-label {
-  color: var(--dim);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.sn-meta-value { font-size: 14px; font-weight: 600; }
-.sn-note {
-  margin: 20px 0 0;
-  padding-left: 16px;
-  color: var(--dim);
-  font-size: 13px;
-  line-height: 1.7;
-  border-left: 2px solid rgba(217,181,116,.5);
-}
 .sn-req { color: var(--gold); }
 
 /* Section heads */
@@ -649,14 +564,6 @@ const css = `
 .sn-btn:hover:not(:disabled) { background: var(--ivory); transform: translateY(-2px); }
 .sn-btn:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
 .sn-btn:disabled { opacity: .5; cursor: not-allowed; }
-.sn-btn-ghost {
-  width: auto;
-  margin-top: 28px;
-  color: var(--ivory);
-  background: transparent;
-  border-color: rgba(217,181,116,.5);
-}
-.sn-btn-ghost:hover:not(:disabled) { background: rgba(217,181,116,.12); }
 
 .sn-fineprint {
   margin: 16px 0 0;
@@ -665,32 +572,6 @@ const css = `
   font-size: 11.5px;
   line-height: 1.7;
 }
-
-/* Success */
-.sn-success { padding: 12px 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.sn-success-icon {
-  width: 72px;
-  height: 72px;
-  margin-bottom: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  border: 1px solid rgba(217,181,116,.5);
-  border-radius: 50%;
-  background: rgba(217,181,116,.08);
-}
-.sn-success-title {
-  margin: 14px 0 0;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(30px, 6vw, 40px);
-  line-height: 1.08;
-  letter-spacing: -.02em;
-}
-.sn-success-title em { color: var(--gold); }
-.sn-success-text { max-width: 440px; margin: 18px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.sn-success-note { margin: 14px 0 0; color: var(--dim); font-size: 12px; }
 
 /* Mobile */
 @media (max-width: 540px) {

@@ -23,7 +23,12 @@ export function Register() {
    const { openRegistration } = useRegistrationModal();
 
 
-    const chooseInterest = (interest: string) => {
+   const chooseInterest = (
+  e: React.MouseEvent<HTMLAnchorElement>,
+  interest: string
+) => {
+  e.preventDefault(); // don't navigate to #contact
+
   switch (interest) {
     case "Delegate Registration":
       openRegistration("delegate");
@@ -262,7 +267,7 @@ export function Register() {
 
               <a
                 href="#contact"
-                onClick={() => chooseInterest(r.interest)}
+               onClick={(e) => chooseInterest(e, r.interest)}
                 style={{
                   display: "flex",
                   alignItems: "center",

@@ -537,15 +537,56 @@ export function Expo() {
 
           <div className="expo-cta-row">
             <Button
-              href="#contact"
+              href="#register"
               onClick={() => chooseInterest("Exhibition")}
             >
               Book Exhibition Space
             </Button>
 
-            <Button href="#register" variant="ghost">
-              Register as an Expo Visitor
-            </Button>
+       <a
+  href="#register"
+  onClick={() => chooseInterest("Visitor")}
+  style={{
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "16px",
+    padding: "14px 26px",
+    border: "1px solid #C6A15B",
+    color: "#C6A15B",
+    backgroundColor: "transparent",
+    fontSize: "14px",
+    fontWeight: 600,
+    letterSpacing: "0.5px",
+    textDecoration: "none",
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    transition: "all 0.3s ease",
+  }}
+>
+  <span>Register as an Expo Visitor</span>
+
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+    style={{
+      flexShrink: 0,
+      display: "block",
+      marginLeft: "4px",
+    }}
+  >
+    <path
+      d="M5 12h14m-6-6 6 6-6 6"
+      stroke="#C6A15B"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+</a>
           </div>
         </motion.div>
       </div>

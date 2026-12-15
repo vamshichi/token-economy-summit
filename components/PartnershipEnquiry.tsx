@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useRegistrationModal } from "./RegistrationModalProvider";
 
 const sponsorInterests = [
@@ -36,11 +36,10 @@ const initialForm = {
 };
 
 export default function PartnershipEnquiry() {
-  const { closeRegistration } = useRegistrationModal();
+  const { completeRegistration } = useRegistrationModal();
 
   const [form, setForm] = useState(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   const updateField = (
@@ -89,7 +88,7 @@ export default function PartnershipEnquiry() {
         throw new Error(result.message || "Failed to submit your enquiry.");
       }
 
-      setSubmitted(true);
+      completeRegistration();
     } catch (error) {
       setErrorMessage(
         error instanceof Error
@@ -100,40 +99,6 @@ export default function PartnershipEnquiry() {
       setIsSubmitting(false);
     }
   };
-
-  /* ---------- SUCCESS ---------- */
-  if (submitted) {
-    return (
-      <div className="pe">
-        <style>{css}</style>
-        <div className="pe-success">
-          <div className="pe-success-icon">
-            <Check size={32} strokeWidth={2} />
-          </div>
-
-          <p className="pe-eyebrow">Enquiry received</p>
-
-          <h3 className="pe-success-title">
-            Let’s build the future of <em>value together.</em>
-          </h3>
-
-          <p className="pe-success-text">
-            Thank you for your interest in partnering with The Token Economy
-            Summit &amp; Expo 2027. Our partnerships team will contact you
-            shortly to discuss the opportunities.
-          </p>
-
-          <button
-            type="button"
-            className="pe-btn pe-btn-ghost"
-            onClick={closeRegistration}
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   /* ---------- FORM ---------- */
   return (
@@ -344,7 +309,11 @@ function Field({
     <label className="pe-field">
       <span className="pe-label">
         {label}
-        {required && <span className="pe-req"> *</span>}
+        {required && (
+          <span className="pe-req" aria-hidden="true">
+            *
+          </span>
+        )}
       </span>
       {children}
     </label>
@@ -411,14 +380,29 @@ const css = `
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 14px;
+  align-items: start;
 }
-.pe-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.pe-label {
+.pe-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.pe .pe-label {
+  display: block;
+  min-height: 16px;
+  white-space: nowrap;
   color: var(--muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .1em;
+  line-height: 16px;
   text-transform: uppercase;
+}
+.pe .pe-label .pe-req {
+  display: inline;
+  margin-left: 4px;
 }
 .pe-input {
   width: 100%;
@@ -561,52 +545,12 @@ const css = `
 .pe-btn:hover:not(:disabled) { background: var(--ivory); transform: translateY(-2px); }
 .pe-btn:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
 .pe-btn:disabled { opacity: .5; cursor: not-allowed; }
-.pe-btn-ghost {
-  width: auto;
-  margin-top: 30px;
-  color: var(--ivory);
-  background: transparent;
-  border-color: rgba(217,181,116,.5);
-}
-.pe-btn-ghost:hover:not(:disabled) { background: rgba(217,181,116,.12); }
-
 .pe-fineprint {
   margin: 16px 0 0;
   text-align: center;
   color: var(--dim);
   font-size: 11.5px;
   line-height: 1.7;
-}
-
-/* Success */
-.pe-success { padding: 12px 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.pe-success-icon {
-  width: 72px;
-  height: 72px;
-  margin-bottom: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  border: 1px solid rgba(217,181,116,.5);
-  border-radius: 50%;
-  background: rgba(217,181,116,.08);
-}
-.pe-success-title {
-  margin: 14px 0 0;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(30px, 6vw, 40px);
-  line-height: 1.08;
-  letter-spacing: -.02em;
-}
-.pe-success-title em { color: var(--gold); }
-.pe-success-text {
-  max-width: 420px;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
 }
 
 /* Mobile */

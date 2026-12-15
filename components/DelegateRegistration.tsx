@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, ArrowRight, CalendarDays, MapPin } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { useRegistrationModal } from "./RegistrationModalProvider";
 
 const hearAboutOptions = [
@@ -43,10 +43,9 @@ const initialForm = {
 };
 
 export default function DelegateRegistration() {
-  const { closeRegistration } = useRegistrationModal();
+  const { completeRegistration } = useRegistrationModal();
 
   const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -95,7 +94,8 @@ export default function DelegateRegistration() {
         );
       }
 
-      setSubmitted(true);
+      // Shows the shared thank-you screen and sets the URL to #thankyou
+      completeRegistration();
     } catch (error) {
       setErrorMessage(
         error instanceof Error
@@ -106,48 +106,6 @@ export default function DelegateRegistration() {
       setIsSubmitting(false);
     }
   };
-
-  /* ---------- SUCCESS ---------- */
-  if (submitted) {
-    return (
-      <div className="dr">
-        <style>{css}</style>
-        <div className="dr-success">
-          <div className="dr-success-icon">
-            <Check size={32} strokeWidth={2} />
-          </div>
-
-          <p className="dr-eyebrow">Registration received</p>
-
-          <h3 className="dr-success-title">
-            Thank you for <em>registering.</em>
-          </h3>
-
-          <p className="dr-success-text">
-            Your registration for The Token Economy Summit &amp; Expo 2027 has
-            been received. Our team will contact you with further details.
-          </p>
-
-          <div className="dr-success-meta">
-            <span>
-              <CalendarDays size={16} /> 24–25 February 2027
-            </span>
-            <span>
-              <MapPin size={16} /> Mumbai, India
-            </span>
-          </div>
-
-          <button
-            type="button"
-            className="dr-btn dr-btn-ghost"
-            onClick={closeRegistration}
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   /* ---------- FORM ---------- */
   return (
@@ -635,14 +593,6 @@ const css = `
 .dr-btn:hover:not(:disabled) { background: var(--ivory); transform: translateY(-2px); }
 .dr-btn:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
 .dr-btn:disabled { opacity: .5; cursor: not-allowed; }
-.dr-btn-ghost {
-  width: auto;
-  margin-top: 30px;
-  color: var(--ivory);
-  background: transparent;
-  border-color: rgba(217,181,116,.5);
-}
-.dr-btn-ghost:hover:not(:disabled) { background: rgba(217,181,116,.12); }
 
 .dr-fineprint {
   margin: 16px 0 0;
@@ -662,49 +612,6 @@ const css = `
   transition: color .18s ease;
 }
 .dr-site a:hover { color: var(--gold); }
-
-/* Success */
-.dr-success { padding: 12px 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.dr-success-icon {
-  width: 72px;
-  height: 72px;
-  margin-bottom: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  border: 1px solid rgba(217,181,116,.5);
-  border-radius: 50%;
-  background: rgba(217,181,116,.08);
-}
-.dr-success-title {
-  margin: 14px 0 0;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(32px, 6vw, 42px);
-  line-height: 1.05;
-  letter-spacing: -.02em;
-}
-.dr-success-title em { color: var(--gold); }
-.dr-success-text {
-  max-width: 420px;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-.dr-success-meta {
-  margin-top: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 24px;
-  color: var(--ivory);
-  font-size: 13px;
-  font-weight: 600;
-}
-.dr-success-meta span { display: inline-flex; align-items: center; gap: 8px; }
-.dr-success-meta svg { color: var(--gold); }
 
 /* Mobile */
 @media (max-width: 540px) {

@@ -693,7 +693,7 @@ export default function Hero() {
             ))}
           </ul>
 
-          <a
+          {/* <a
             href="#programme"
             style={{
               marginTop: 20,
@@ -712,7 +712,7 @@ export default function Hero() {
           >
             Discover the summit
             <ArrowIcon />
-          </a>
+          </a> */}
         </motion.aside>
       </div>
 

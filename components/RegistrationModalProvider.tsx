@@ -10,17 +10,20 @@ import {
   ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { X, Check } from "lucide-react";
 
 import PartnershipEnquiry from "./PartnershipEnquiry";
 import DelegateRegistration from "./DelegateRegistration";
 import SpeakerNomination from "./SpeakerNomination";
 
 type RegistrationType = "sponsor" | "delegate" | "speaker";
+type ActiveView = RegistrationType | "thankyou" | null;
 
 interface RegistrationContextType {
   openRegistration: (type: RegistrationType) => void;
   closeRegistration: () => void;
+  /** Call this from any form after a successful submission. */
+  completeRegistration: () => void;
 }
 
 const RegistrationContext = createContext<RegistrationContextType | null>(null);
@@ -43,22 +46,97 @@ const formTitles: Record<RegistrationType, string> = {
   speaker: "Speaker Nomination",
 };
 
+const THANKYOU_HASH = "#thankyou";
+
+const HASH_BY_TYPE: Record<RegistrationType, string> = {
+  sponsor: "#register-sponsor",
+  delegate: "#register-delegate",
+  speaker: "#register-speaker",
+};
+
+function typeFromHash(hash: string): RegistrationType | null {
+  const entry = (
+    Object.entries(HASH_BY_TYPE) as [RegistrationType, string][]
+  ).find(([, h]) => h === hash);
+  return entry ? entry[0] : null;
+}
+
+function isModalHash(hash: string) {
+  return hash === THANKYOU_HASH || typeFromHash(hash) !== null;
+}
+
 export default function RegistrationModalProvider({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [activeForm, setActiveForm] = useState<RegistrationType | null>(null);
+  const [activeForm, setActiveForm] = useState<ActiveView>(null);
 
-  const openRegistration = useCallback(
-    (type: RegistrationType) => setActiveForm(type),
-    []
-  );
-  const closeRegistration = useCallback(() => setActiveForm(null), []);
+  // Open a form: push a history entry so the URL changes and Back closes it.
+  const openRegistration = useCallback((type: RegistrationType) => {
+    if (window.location.hash !== HASH_BY_TYPE[type]) {
+      window.history.pushState({ __modal: true }, "", HASH_BY_TYPE[type]);
+    }
+    setActiveForm(type);
+  }, []);
+
+  // Successful submit: swap the form for the shared thank-you screen.
+  // replaceState keeps the history length the same, so Back still closes the modal.
+  const completeRegistration = useCallback(() => {
+    window.history.replaceState(window.history.state, "", THANKYOU_HASH);
+    setActiveForm("thankyou");
+  }, []);
+
+  const closeRegistration = useCallback(() => {
+    if (isModalHash(window.location.hash)) {
+      if (window.history.state && window.history.state.__modal) {
+        window.history.back(); // popstate listener below closes the modal
+        return;
+      }
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+    setActiveForm(null);
+  }, []);
+
+  // Sync state from the URL: initial load, Back/Forward, manual hash edits.
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+
+      if (hash === THANKYOU_HASH) {
+        // Only valid right after a real submission. A direct visit shows nothing.
+        setActiveForm((prev) => {
+          if (prev === "thankyou") return prev;
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + window.location.search
+          );
+          return null;
+        });
+        return;
+      }
+
+      setActiveForm(typeFromHash(hash));
+    };
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("popstate", syncFromHash);
+    };
+  }, []);
 
   const value = useMemo(
-    () => ({ openRegistration, closeRegistration }),
-    [openRegistration, closeRegistration]
+    () => ({ openRegistration, closeRegistration, completeRegistration }),
+    [openRegistration, closeRegistration, completeRegistration]
   );
 
   useEffect(() => {
@@ -72,7 +150,7 @@ export default function RegistrationModalProvider({
     html.style.overflow = "hidden";
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveForm(null);
+      if (e.key === "Escape") closeRegistration();
     };
     window.addEventListener("keydown", onKey);
 
@@ -81,7 +159,9 @@ export default function RegistrationModalProvider({
       html.style.overflow = prevHtml;
       window.removeEventListener("keydown", onKey);
     };
-  }, [activeForm]);
+  }, [activeForm, closeRegistration]);
+
+  const isThankYou = activeForm === "thankyou";
 
   const modal =
     activeForm !== null
@@ -136,13 +216,13 @@ export default function RegistrationModalProvider({
                   id="registration-modal-title"
                   style={{ margin: 0, fontSize: 18, fontWeight: 600 }}
                 >
-                  {formTitles[activeForm]}
+                  {isThankYou ? "Thank you" : formTitles[activeForm]}
                 </h2>
 
                 <button
                   type="button"
                   onClick={closeRegistration}
-                  aria-label="Close registration form"
+                  aria-label="Close"
                   style={{
                     width: 40,
                     height: 40,
@@ -163,6 +243,7 @@ export default function RegistrationModalProvider({
                 {activeForm === "sponsor" && <PartnershipEnquiry />}
                 {activeForm === "delegate" && <DelegateRegistration />}
                 {activeForm === "speaker" && <SpeakerNomination />}
+                {isThankYou && <ThankYou onClose={closeRegistration} />}
               </div>
             </div>
           </div>,
@@ -175,5 +256,101 @@ export default function RegistrationModalProvider({
       {children}
       {modal}
     </RegistrationContext.Provider>
+  );
+}
+
+/* ---------- Shared thank-you screen ---------- */
+
+function ThankYou({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      style={{
+        padding: "12px 0",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        textAlign: "center",
+        fontFamily: '"Manrope", system-ui, sans-serif',
+      }}
+    >
+      <div
+        style={{
+          width: 72,
+          height: 72,
+          marginBottom: 22,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#D9B574",
+          border: "1px solid rgba(217,181,116,.5)",
+          borderRadius: "50%",
+          background: "rgba(217,181,116,.08)",
+        }}
+      >
+        <Check size={32} strokeWidth={2} />
+      </div>
+
+      <p
+        style={{
+          margin: 0,
+          color: "#D9B574",
+          fontSize: 11,
+          fontWeight: 700,
+          letterSpacing: ".16em",
+          textTransform: "uppercase",
+        }}
+      >
+        Submission received
+      </p>
+
+      <h3
+        style={{
+          margin: "14px 0 0",
+          fontFamily: '"Instrument Serif", Georgia, serif',
+          fontWeight: 400,
+          fontSize: "clamp(30px, 6vw, 40px)",
+          lineHeight: 1.08,
+          letterSpacing: "-.02em",
+          color: "#F7F4ED",
+        }}
+      >
+        Thank you for joining the{" "}
+        <em style={{ color: "#D9B574" }}>conversation.</em>
+      </h3>
+
+      <p
+        style={{
+          maxWidth: 420,
+          margin: "18px 0 0",
+          color: "#C1C8D2",
+          fontSize: 14,
+          lineHeight: 1.8,
+        }}
+      >
+        We have received your details for The Token Economy Summit &amp; Expo
+        2027. Our team will contact you shortly with the next steps.
+      </p>
+
+      <button
+        type="button"
+        onClick={onClose}
+        style={{
+          minHeight: 54,
+          marginTop: 30,
+          padding: "0 28px",
+          color: "#F7F4ED",
+          background: "transparent",
+          border: "1px solid rgba(217,181,116,.5)",
+          fontFamily: "inherit",
+          fontSize: 12,
+          fontWeight: 800,
+          letterSpacing: ".12em",
+          textTransform: "uppercase",
+          cursor: "pointer",
+        }}
+      >
+        Close
+      </button>
+    </div>
   );
 }
