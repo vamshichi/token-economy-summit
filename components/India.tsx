@@ -270,7 +270,7 @@ export function India() {
               {[
                 {
                   label: "Dates",
-                  value: "24–25 February 2027",
+                  value: "18th March 2027",
                 },
                 {
                   label: "Location",

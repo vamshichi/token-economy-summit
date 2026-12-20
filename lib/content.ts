@@ -5,7 +5,7 @@ export const navLinks = [
   { label: "Programme", href: "#programme" },
   { label: "Speakers", href: "#speakers" },
   { label: "Sponsors", href: "#sponsors" },
-  { label: "Expo", href: "#expo" },
+  // { label: "Expo", href: "#expo" },
   { label: "Editions", href: "#editions" },
   // { label: "Contact", href: "#contact" },
 ];
@@ -16,7 +16,7 @@ export const editions = [
     city: "Mumbai",
     country: "India",
     label: "India Edition",
-    date: "24–25 February 2027",
+    date: "18th March 2027",
     place: "Mumbai, India",
     headline: "Where India's Digital Finance Revolution Meets the Token Economy.",
     body: "Explore the convergence of payments, tokenization, programmable finance and institutional digital assets in India's financial capital.",

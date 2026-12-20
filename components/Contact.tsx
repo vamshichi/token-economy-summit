@@ -278,7 +278,7 @@ export function Contact() {
                   lineHeight: 1.9,
                 }}
               >
-                24–25 February 2027
+                18th March 2027
                 <br />
                 Mumbai, India
               </p>

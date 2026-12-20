@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useRegistrationModal } from "./RegistrationModalProvider";
 
 const EVENT_START = new Date(
-  "2027-02-24T09:00:00+05:30"
+  "2027-03-18T09:00:00+05:30"
 ).getTime();
 
 const GOLD = "#D9B574";
@@ -489,7 +489,7 @@ export default function Hero() {
               }}
             >
               <CalendarIcon />
-              <span>24–25 February 2027</span>
+              <span>18th March 2027</span>
             </div>
 
             {!isMobile && (

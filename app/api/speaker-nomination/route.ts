@@ -222,7 +222,7 @@ export async function POST(request: NextRequest) {
             <div style="margin-top:24px;padding:18px;background:#f8f6f1">
               <p><strong>Event:</strong> Token Economy Summit & Expo 2027</p>
               <p><strong>Theme:</strong> VALUE, REIMAGINED.</p>
-              <p><strong>Date:</strong> 24–25 February 2027</p>
+              <p><strong>Date:</strong> 18th March 2027</p>
               <p><strong>Location:</strong> Mumbai, India</p>
               <p><strong>Website:</strong> https://www.tokeneconomysummit.com/</p>
             </div>
@@ -251,7 +251,7 @@ export async function POST(request: NextRequest) {
             <div style="background:#f8f6f1;padding:20px;margin:24px 0">
               <p><strong>Event:</strong> Token Economy Summit & Expo 2027</p>
               <p><strong>Theme:</strong> VALUE, REIMAGINED.</p>
-              <p><strong>Date:</strong> 24–25 February 2027</p>
+              <p><strong>Date:</strong> 18th March 2027</p>
               <p><strong>Location:</strong> Mumbai, India</p>
               <p><strong>Proposed Topic:</strong> ${safe(proposedTopic)}</p>
             </div>

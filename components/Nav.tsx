@@ -106,7 +106,7 @@ export default function Nav() {
           </a>
 
           <div className="nav-premium-mobile-footer">
-            <span>24–25 FEBRUARY 2027</span>
+            <span>18th March 2027</span>
             <span>MUMBAI, INDIA</span>
           </div>
         </nav>

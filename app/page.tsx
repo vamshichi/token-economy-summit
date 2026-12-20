@@ -35,7 +35,7 @@ export default function Home() {
         <Programme />
         <Audience />
         <Sponsors />
-        <Expo />
+        {/* <Expo /> */}
         <Speakers />
         <Register />
         {/* <Contact /> */}

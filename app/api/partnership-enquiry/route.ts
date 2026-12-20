@@ -6,7 +6,7 @@ import nodemailer from "nodemailer";
 export const runtime = "nodejs";
 
 const EVENT_NAME = "Token Economy Summit & Expo 2027";
-const EVENT_DATE = "24–25 February 2027";
+const EVENT_DATE = "18th March 2027";
 const EVENT_LOCATION = "Mumbai, India";
 const EVENT_WEBSITE = "https://www.tokeneconomysummit.com/";
 

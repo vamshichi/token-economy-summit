@@ -74,7 +74,7 @@ const blockedEmailDomains = new Set([
 ]);
 
 const EVENT_NAME = "The Token Economy Summit & Expo 2027";
-const EVENT_DATE = "24–25 February 2027";
+const EVENT_DATE = "18th March 2027";
 const EVENT_LOCATION = "Mumbai, India";
 const EVENT_WEBSITE = "https://www.tokeneconomysummit.com/";
 

@@ -365,7 +365,7 @@ export function Register() {
                 lineHeight: 1.8,
               }}
             >
-              <span>24–25 February 2027</span>
+              <span>18th March 2027</span>
               <span
                 aria-hidden="true"
                 style={{ color: "#D9B574" }}

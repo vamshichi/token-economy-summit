@@ -857,7 +857,7 @@ export function India() {
             <Spot className="glance">
               <h4>The India Edition at a Glance</h4>
               <dl>
-                <div><dt>Dates</dt><dd>24–25 February 2027</dd></div>
+                <div><dt>Dates</dt><dd>18th March 2027</dd></div>
                 <div><dt>Location</dt><dd>Mumbai, India</dd></div>
                 <div><dt>Paid delegate target</dt><dd><Counter to={250} />–<Counter to={300} /></dd></div>
                 <div><dt>Expo visitor target</dt><dd><Counter to={500} />–<Counter to={600} /></dd></div>
@@ -1134,7 +1134,7 @@ export function Register() {
           <div className="india-details">
             <small>India Edition Details</small>
             <strong className="gold-text">The Token Economy Summit &amp; Expo 2027</strong>
-            <span>24–25 February 2027 · Mumbai, India</span>
+            <span>18th March 2027 · Mumbai, India</span>
           </div>
           <p className="closing">The future is moving. Make sure you&apos;re part of the conversation.</p>
         </Reveal>
