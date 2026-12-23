@@ -32,14 +32,19 @@ export function Editions() {
   });
 
   const cityImages: Record<string, string> = {
-    // Replace these keys with the exact values in editions[].city.
-    Mumbai:
-      "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1000&q=85",
-    Singapore:
-      "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=85",
-    Dubai:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85",
-  };
+  Mumbai:
+    "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1000&q=85",
+  Singapore:
+    "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=85",
+  Dubai:
+    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85",
+  Manila:
+    "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1000&q=85",
+  Riyadh:
+    "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=1000&q=85",
+  Bangalore:
+    "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1000&q=85",
+};
 
   return (
     <section
@@ -92,11 +97,11 @@ export function Editions() {
               letterSpacing: "-0.045em",
             }}
           >
-            Three editions.
-            <br />
-            <span style={{ color: "#A17B40" }}>
-              One global vision.
-            </span>
+           Six editions.
+<br />
+<span style={{ color: "#A17B40" }}>
+  One global economy.
+</span>
           </h2>
 
           <p
@@ -352,11 +357,11 @@ export function Editions() {
               color: "#142033",
             }}
           >
-            Three financial ecosystems.
-            <br />
-            <span style={{ color: "#A17B40" }}>
-              One transformative conversation.
-            </span>
+            Six global editions.
+<br />
+<span style={{ color: "#A17B40" }}>
+  One transformative economy.
+</span>
           </h3>
 
           <p
